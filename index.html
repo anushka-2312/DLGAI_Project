@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convolutional Autoencoder - Image Denoising</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        header { text-align: center; margin-bottom: 40px; }
+        header h1 { color: #2c3e50; font-size: 2.5em; margin-bottom: 10px; }
+        header p { color: #7f8c8d; font-size: 1.1em; }
+        .card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; line-height: 1.6; }
+        .card h2 { color: #2980b9; margin-top: 0; }
+        .gallery { display: flex; justify-content: center; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .gallery-item { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; flex: 1; min-width: 200px; }
+        img { border: 1px solid #eee; max-width: 100%; border-radius: 6px; }
+        .error { color: #e74c3c; font-weight: bold; text-align: center; margin-top: 20px; }
+        .upload-section { text-align: center; }
+        form { margin-top: 20px; display: inline-block; }
+        input[type="file"] { margin-bottom: 15px; }
+        button { padding: 12px 24px; background-color: #3498db; color: white; font-size: 1em; font-weight: bold; border: none; border-radius: 5px; cursor: pointer; transition: background 0.3s; }
+        button:hover { background-color: #2980b9; }
+        ul { padding-left: 20px; }
+        footer { text-align: center; margin-top: 50px; color: #95a5a6; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Image Denoising Autoencoder</h1>
+            <p>A Deep Learning Project using TensorFlow & Keras</p>
+        </header>
+
+        <div class="card">
+            <h2>About the Project</h2>
+            <p>This web application demonstrates the power of a <strong>Convolutional Autoencoder</strong>. An autoencoder is a special type of neural network designed to learn efficient data codings in an unsupervised manner. It consists of two main components:</p>
+            <ul>
+                <li><strong>The Encoder:</strong> Learns to compress the original image into a smaller, dense representation (the bottleneck).</li>
+                <li><strong>The Decoder:</strong> Learns to reconstruct the image from this compressed representation, effectively filtering out random noise in the process.</li>
+            </ul>
+            <p>The model was trained on pairs of clean and artificially degraded (noisy) images, learning to map the corrupted inputs back to their pristine originals.</p>
+        </div>
+
+        <div class="card upload-section">
+            <h2>Try it Yourself!</h2>
+            <p>Upload a clean image below. The application will automatically inject Gaussian noise and then pass it through the trained neural network to restore it.</p>
+            
+            <form method="POST" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/png, image/jpeg" required><br>
+                <button type="submit">Upload & Denoise</button>
+            </form>
+        </div>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if original %}
+            <div class="card">
+                <h2 style="text-align: center;">Results</h2>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <h3>Original Image</h3>
+                        <p style="font-size: 0.8em; color: #7f8c8d;">Resized to 128x128</p>
+                        <img src="data:image/png;base64,{{ original }}" alt="Original">
+                    </div>
+                    <div class="gallery-item">
+                        <h3>Noisy Input</h3>
+                        <p style="font-size: 0.8em; color: #e74c3c;">Gaussian Noise Added</p>
+                        <img src="data:image/png;base64,{{ noisy }}" alt="Noisy">
+                    </div>
+                    <div class="gallery-item">
+                        <h3>Denoised Output</h3>
+                        <p style="font-size: 0.8em; color: #27ae60;">Recovered by Autoencoder</p>
+                        <img src="data:image/png;base64,{{ denoised }}" alt="Denoised">
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+
+        <footer>
+            <p>&copy; Built with Python, Flask, and TensorFlow.</p>
+        </footer>
+    </div>
+</body>
+</html>
